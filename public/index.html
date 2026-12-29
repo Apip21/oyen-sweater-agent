@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oyen Sweater Agent 🎄🐱</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;color:#fff;min-height:100vh;box-sizing:border-box;
+background:
+ repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,215,0,.85) 46px 52px,transparent 52px 98px),
+ repeating-linear-gradient(45deg,#0a6c03 0 40px,#c00 40px 80px,#0a6c03 80px 120px)}
+.lights{text-align:center;font-size:22px;letter-spacing:6px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.card{max-width:640px;margin:8px auto;background:#fff8e7;color:#222;border:6px dashed #c00;outline:4px dotted #0a6c03;outline-offset:6px;border-radius:24px;padding:20px}
+h1{text-align:center;margin:0;font-size:30px}.sub{text-align:center;margin:8px 0}
+.badges{text-align:center;margin:10px 0}.badge{display:inline-block;background:#0a6c03;color:#fff;border-radius:999px;padding:4px 12px;margin:2px;font-size:13px;font-weight:700}
+.badge.off{background:#999}
+textarea{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:3px solid #0a6c03;border-radius:12px}
+.chips{text-align:center;margin:8px 0}.chip{background:#fff;border:2px solid #c00;color:#c00;border-radius:999px;padding:6px 12px;margin:2px;font-size:14px;cursor:pointer}
+button.main{width:100%;font-size:20px;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#c00;color:#fff;font-weight:700;cursor:pointer}
+button.alt{width:100%;font-size:16px;padding:10px;margin-top:8px;border:3px solid #0a6c03;border-radius:12px;background:#fff;color:#0a6c03;font-weight:700;cursor:pointer}
+pre{white-space:pre-wrap;background:#fff;border:2px dotted #0a6c03;border-radius:12px;padding:14px;font-size:15px}
+.foot{text-align:center;font-size:13px;color:#555}
+</style></head><body>
+<div class="lights">🔴🟢🟡🔴🟢🟡🔴🟢🟡</div>
+<div class="card">
+<h1>🎄 Oyen Sweater Agent 🐱🧶</h1>
+<p class="sub">Agent pribadi kreator warung bermodal HP. Ketik ide, dia ingat episode lama dan bikinkan naskah baru — tanpa ngulang yang sudah jalan.</p>
+<div class="badges" id="badges"><span class="badge">🧦 Fly.io Sprite</span></div>
+<textarea id="idea" rows="3">Besok Oyen jualan nastar, Ayam ngambek lagi.</textarea>
+<div class="chips">
+<button class="chip" data-i="Oyen jualan es teh, Ayam bokek lagi">🍵 Es teh bokek</button>
+<button class="chip" data-i="Warung Oyen kebanjiran, Ayam minta utang">🌧️ Banjir + utang</button>
+<button class="chip" data-i="Oyen nobar bola, Ayam dukung tim lawan">⚽ Nobar rival</button>
+</div>
+<button class="main" id="go">Bikinkan episode! 🧦</button>
+<pre id="out">Memori: 10 episode Oyen siap diingat. Tap tombol merahnya bro.</pre>
+<button class="alt" id="copy" hidden>📋 Salin caption</button>
+<button class="alt" id="save" hidden>📦 Simpan naskah ke Box</button>
+<p class="foot">Jalan di Fly.io Sprite • ingatan via Pinecone connector • key tidak pernah masuk ke Sprite</p>
+</div>
+<div class="lights">🟡🟢🔴🟡🟢🔴🟡🟢🔴</div>
+<script>
+let last=null;
+fetch('/health').then(r=>r.json()).then(h=>{
+  badges.innerHTML='<span class="badge">🧦 Fly.io Sprite</span>'
+   +`<span class="badge${h.pinecone_connector?'':' off'}">🌲 Pinecone ${h.pinecone_connector?'nyambung':'belum'}</span>`
+   +`<span class="badge${h.box_connector?'':' off'}">📦 Box ${h.box_connector?'nyambung':'belum'}</span>`
+   +`<span class="badge${h.model_connector?'':' off'}">🤖 Model ${h.model_connector?'nyambung':'lokal'}</span>`;
+}).catch(()=>{});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{idea.value=c.dataset.i;go.click()});
+go.onclick=async()=>{out.textContent='Oyen lagi mikir… 🐱💭';copy.hidden=save.hidden=true;
+ const r=await fetch('/api/idea',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idea:idea.value})});
+ const d=await r.json();last=d;
+ out.textContent=`${d.judul}\n(sumber ingatan: ${d.memory_source})\n\nYANG DIA INGAT:\n- ${d.ingatan.join('\n- ')}\n\nSUDUT BARU:\n${d.sudut_baru}\n\nNASKAH 25 DETIK:\n${d.naskah_25_detik.join('\n')}\n\nCAPTION:\n${d.caption}\n\nCATATAN:\n${d.catatan}`;
+ copy.hidden=false;save.hidden=false};
+copy.onclick=async()=>{await navigator.clipboard.writeText(last.caption);copy.textContent='✅ Caption kesalin';setTimeout(()=>copy.textContent='📋 Salin caption',2000)};
+save.onclick=async()=>{save.textContent='📦 Lagi nyimpan…';
+ const r=await fetch('/api/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(last)});
+ const d=await r.json();
+ save.textContent=d.ok?'✅ Kesimpan di Box':'⚠️ Box belum nyambung';
+ setTimeout(()=>save.textContent='📦 Simpan naskah ke Box',3000)};
+</script></body></html>

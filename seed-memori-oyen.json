@@ -1,0 +1,130 @@
+{
+  "characters": [
+    {
+      "name": "Oyen",
+      "role": "kucing oren pemilik warung, badan gede nyali ciut, kegagalan selalu dijadikan menu baru"
+    },
+    {
+      "name": "Ayam",
+      "role": "pelanggan tetap, pasangan konflik Oyen, sering ngambek/bokek"
+    }
+  ],
+  "demo_expected_memory": "Agent harus ingat ep.7 Nastar Toples sudah dibuat dan ep.6 Serba Salah (Ayam ngambek + voting kubu) tembus 1,1 rb views hari pertama, lalu mengusulkan sudut baru, bukan mengulang.",
+  "demo_prompt": "Besok Oyen jualan nastar, Ayam ngambek lagi.",
+  "episodes": [
+    {
+      "ep": 1,
+      "hook": "ikan terbang di warung",
+      "menu": null,
+      "price_idr": null,
+      "status": "terupload (disebut di deskripsi ep.2)",
+      "title": "Oyen vs Ikan Terbang",
+      "views": 1300,
+      "voting": null,
+      "views_note": "tercatat 23 Des 2026"
+    },
+    {
+      "ep": 2,
+      "hook": "pancake nempel di kepala Oyen jadi menu baru",
+      "menu": "Pancake Topi",
+      "price_idr": 10000,
+      "status": "terupload",
+      "title": "Pancake Topi",
+      "views": 290,
+      "voting": null,
+      "views_note": "tercatat 23 Des 2026"
+    },
+    {
+      "ep": 3,
+      "hook": "Ayam minta level 1, sekarung cabai tumpah, panci meledak",
+      "menu": "Bakso Mercon",
+      "price_idr": 12000,
+      "status": "terupload",
+      "title": "Bakso Mercon",
+      "views": 1200,
+      "voting": null,
+      "views_note": "tercatat 23 Des 2026"
+    },
+    {
+      "ep": 4,
+      "hook": "es batu raksasa, Oyen kecebur dan beku di gelas",
+      "menu": "Es Teh Gunung Es",
+      "price_idr": 8000,
+      "status": "terupload",
+      "title": "Es Teh Gunung Es",
+      "views": 1300,
+      "voting": null
+    },
+    {
+      "ep": 5,
+      "hook": "donat raksasa menggelinding, Oyen nyangkut di lubangnya",
+      "menu": "Donat Ban",
+      "price_idr": 10000,
+      "status": "terupload",
+      "title": "Donat Ban",
+      "views": 322,
+      "voting": null
+    },
+    {
+      "ep": 6,
+      "hook": "Ayam ngambek, Oyen minta maaf salah diem salah, ujungnya kena tepak bantal",
+      "menu": null,
+      "price_idr": null,
+      "status": "terupload 25 Des 2026",
+      "title": "Serba Salah",
+      "views": 1100,
+      "views_note": "hari pertama",
+      "voting": "Tim Oyen vs Tim Ayam"
+    },
+    {
+      "ep": 7,
+      "hook": "jaga warung malam, Oyen sembunyi di toples kerupuk, ditempel label NASTAR",
+      "menu": null,
+      "price_idr": null,
+      "status": "jadi, rencana upload 26 Des 2026",
+      "title": "Nastar Toples",
+      "views": null,
+      "voting": "Tim Toples vs Tim Berani"
+    },
+    {
+      "ep": 8,
+      "hook": "gaya traktir Ayam, dompet kosong, utang dicatat di buku warung",
+      "menu": null,
+      "price_idr": null,
+      "status": "jadi, stok belum upload",
+      "title": "Bokek Jajan",
+      "views": null,
+      "voting": "Tim Traktir Dulu vs Tim Jujur Bokek"
+    },
+    {
+      "ep": 9,
+      "hook": "Ayam bokek kehujanan, Oyen kasih teh terakhir, utang ditulis LUNAS dibayar terima kasih",
+      "menu": null,
+      "price_idr": null,
+      "status": "jadi, stok belum upload",
+      "title": "Teh Terakhir Buat Ayam",
+      "views": null,
+      "voting": "Tim Pura-Pura Galak vs Tim Langsung Baik"
+    },
+    {
+      "brand_note": "kartun penggemar orisinal, tanpa logo/lambang/lagu resmi klub",
+      "ep": 10,
+      "hook": "nobar syal biru, Ayam syal merah, serangan lawan Oyen sembunyi di toples, gol warung meledak",
+      "menu": "Es Biru Kemenangan",
+      "price_idr": 8000,
+      "status": "jadi 26 Des 2026, antre setelah ep.9",
+      "title": "Oyen Bobotoh",
+      "views": null,
+      "voting": "Tim Sembunyi di Toples vs Tim Teriak Kencang"
+    }
+  ],
+  "note": "Seed memori untuk Oyen Sweater Agent (Fly.io Hack-mas). Views hanya diisi bila tercatat; null = belum terverifikasi, jangan dikarang di demo.",
+  "patterns": [
+    "Kegagalan Oyen selalu jadi menu baru bernama lucu + harga ribu-an",
+    "Ayam adalah pasangan konflik tetap; episode voting kubu (ep.6) tembus 1,1 rb views hari pertama",
+    "Gag toples berulang: ep.7 sembunyi di toples, ep.10 masuk toples lagi saat nobar",
+    "Buku utang warung: ep.8 utang dicatat, ep.9 utang dilunasi pakai terima kasih"
+  ],
+  "prepared": "2026-12-26",
+  "series": "Warung Oyen"
+}
